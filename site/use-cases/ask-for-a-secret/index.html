@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB" class="product"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-src https://try.ask.send.sgit.ai/">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask for a secret</title>
+<link rel="stylesheet" href="/assets/themes.css"><link rel="stylesheet" href="/assets/drawer.css"><link rel="stylesheet" href="/own/try.css">
+<script type="module" src="/own/try.mjs"></script>
+</head><body>
+<header class="try"><p><strong>A trial of Ask Send.</strong> Nothing here is Send: no file is sent, and nothing of ask.send.sgit.ai is here. A key that you sign in with here is kept apart, at this address alone.</p><nav aria-label="Trial"><a href="/">Try it</a><a href="/tests/">Tests</a><a href="/what/">What this is</a><button type="button" id="try-hand" hidden></button><button type="button" id="try-night" hidden>Dark</button></nav></header>
+<main>
+<p class="real">A copy of the text of <a href="https://send.sgit.ai/use-cases/ask-for-a-secret/" rel="noreferrer">this page of Send</a> · <a href="/pt/use-cases/ask-for-a-secret/">Português</a></p>
+
+<h1>Ask somebody for a password, so that only you can read it</h1>
+<p>You send them a public key. Only you can open the answer.</p>
+<p>Free. No account, for you or for them.</p>
+<h2>Your public key to ask with</h2>
+<p>This page needs JavaScript, because it encrypts in your browser. Switch it on and load the page again.</p>
+<ul><li>Press `Make my key`. Do you have one from another browser? Then choose `I have a backup of my key`.</li><li>Write down the eight words that the page shows, and press `Save the backup`. This is the only moment when you can.</li><li>Send the picture with your public key: `Copy the picture` or `Save the picture`. Then press `Copy the message`, and send that too. It says what to do with the picture.</li><li>They give the picture to <a href="https://send.sgit.ai/use-cases/for-one-person/">Send a secret that only one person can open</a>, type the password, and send you the picture that they get. Give it to <a href="/open/">Open</a>, in the browser where you made your key.</li></ul>
+<p>Can they not see a picture, or is it for an agent? `They cannot see a picture, or it is for an AI agent?` has the same key as text.</p>
+<p>The same key is on <a href="/keys/">Keys</a>.</p>
+<p>Your key is made here and stays in this browser. For the answer: the chat or e-mail service that carries the picture keeps it encrypted, and cannot read it.</p>
+<h2>What happens</h2>
+<ul><li>### 1 You make your public key</li></ul>
+<p>Your browser makes a key, once. The picture holds the half that encrypts. The half that opens stays with you.</p>
+<ul><li>### 2 They type the password</li></ul>
+<p>They give your picture to our page and type it in. Their browser encrypts it with your key.</p>
+<ul><li>### 3 Only you can open it</li></ul>
+<p>They send you back a picture. Open it in the browser where you made your key.</p>
+<h2>Give an AI agent an API key without putting it in the chat</h2>
+<p>Here the agent asks, and you type.</p>
+<ul><li><strong>The agent makes its own key.</strong> It opens this page in its own browser, and gives you its public key: a picture, or the same as text. <a href="https://send.sgit.ai/use-cases/between-agents/#steps">These are its steps.</a></li><li><strong>You type the API key.</strong> <a href="https://send.sgit.ai/use-cases/for-one-person/">On this page</a> you give the public key, and then the key. Your browser encrypts it, and gives you a picture.</li><li><strong>You put that picture in the chat.</strong> A script of the agent opens it and uses the key, and never prints it.</li></ul>
+<p>The agent has to run a script that drives a browser, and that browser has to keep its data. An agent that only talks cannot do this.</p>
+<p><strong>The agent then has the key.</strong> So make one just for this, that can do little, and that you can take back. Does the agent only have to log in? Then a password manager that fills it in is safer.</p>
+<h2>What the other person sees</h2>
+<p>Your picture and this message. The page writes both for you.</p>
+<h3>In the chat</h3>
+<p>Please send me the password, so that only I can open it. Save this picture: it is my public key. Then choose it on this page: <a href="https://send.sgit.ai/use-cases/for-one-person/">https://send.sgit.ai/use-cases/for-one-person/</a></p>
+<p>I sent you a secret as a picture. Save the picture, then open it here: <a href="/open/">https://send.sgit.ai/open/</a> Use the browser that has your key.</p>
+<ul><li>1 <strong>They give your picture to our page</strong> They drop it, paste it or choose it. They need no account and no key.</li><li>2 <strong>They type the password</strong> Their browser encrypts it, and gives them a picture.</li><li>3 <strong>They send you that picture</strong> In the same chat, if they like. It opens only with your key.</li></ul>
+<h2>Questions</h2>
+<p>Do I need their password at all? Often not. Can they add you as a user instead? Then nobody shares a password, and they can take it back at any time. What is the backup for? Your key is only in this browser, and we have no copy. If the browser loses it one day, the file and its words bring it back. Saving it takes a moment, and you do it once. Can I use the same picture again? Yes, and for everybody. What each of them sends you opens only with your key. May others see my picture? Yes. It can encrypt, and it cannot open. But somebody who can change your messages could put their own key in its place. If it matters, read the short text under your picture to the other person on a call. What if they cannot see a picture? Under your picture is the same key as text. They paste it on the page in place of the picture. Where do I open the answer? On our page send.sgit.ai/open/, in the browser where you made your key: drop the picture there, or choose it. In another browser, bring your key back from the backup first.</p>
+<h2>What next?</h2>
+<p><a href="https://send.sgit.ai/use-cases/between-agents/">*The next use case***Let two AI agents share a secret**One agent encrypts it for the other. A log that keeps the message holds only the encrypted text.</a></p>
+<ul><li><strong>More choices</strong> The same key, your other keys, and the backup. <a href="/keys/">Your key and the keyring</a></li><li><strong>All use cases</strong> What people do with Send, one page for each job. <a href="/use-cases/">See them all</a></li><li><strong>What we can see</strong> Who can open it, what a server gets, and what has been reviewed. <a href="/learn/security/">Read about security</a></li></ul>
+</main></body></html>

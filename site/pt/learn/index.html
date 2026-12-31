@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-PT" class="product"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-src https://try.ask.send.sgit.ai/">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como funciona</title>
+<link rel="stylesheet" href="/assets/themes.css"><link rel="stylesheet" href="/assets/drawer.css"><link rel="stylesheet" href="/own/try.css">
+<script type="module" src="/own/try.mjs"></script>
+</head><body>
+<header class="try"><p><strong>A trial of Ask Send.</strong> Nothing here is Send: no file is sent, and nothing of ask.send.sgit.ai is here. A key that you sign in with here is kept apart, at this address alone.</p><nav aria-label="Trial"><a href="/">Try it</a><a href="/tests/">Tests</a><a href="/what/">What this is</a><button type="button" id="try-hand" hidden></button><button type="button" id="try-night" hidden>Dark</button></nav></header>
+<main>
+<p class="real">A copy of the text of <a href="https://send.sgit.ai/pt/learn/" rel="noreferrer">this page of Send</a> · <a href="/learn/">English</a></p>
+
+<h1>Como funciona</h1>
+<p>*Numa história em desenhos: <a href="https://send.sgit.ai/storyboards/send-a-file/">Envia um ficheiro e guarda a chave.</a> (em inglês), nove desenhos, sem precisares de saber criptografia.*</p>
+<p>*Em imagens: <a href="/pt/learn/letters/">As letras são a mensagem</a>, como um cartão leva uma mensagem encriptada nas letras, e um para abrir.*</p>
+<p>*Cartas para uma só chave: <a href="/pt/learn/what-a-letter-proves/">O que é uma carta, e o que ela prova</a>.*</p>
+<p><strong>É a primeira vez?</strong> <a href="/pt/learn/start/">Os teus primeiros cinco minutos</a> vai passo a passo.</p>
+<p><strong>Alguma coisa não funciona?</strong> <a href="/pt/learn/problems/">Quando alguma coisa corre mal</a> tem as frases que vês, e o que fazer.</p>
+<p>Quatro partes: <strong>tu</strong>, no teu navegador; <strong>quem recebe</strong>, no seu; <strong>o servidor</strong>, que guarda dados encriptados; e <strong>este site</strong>, que dá páginas e código e não recebe nada. Aqui está o que cada parte tem em cada passo.</p>
+<h2>Enviar um ficheiro: três caminhos</h2>
+<p>O teu navegador encripta primeiro o ficheiro, seja qual for o caminho. Depois ele segue:</p>
+<p>CaminhoQuem guarda o ficheiro encriptadoPrecisas deAté</p>
+<p><strong>Numa imagem</strong>quem leva a imagem. Nenhum servidor nosso recebe nadanada20 MB</p>
+<p><strong>O teu próprio Google Drive</strong>: <a href="/pt/learn/google-drive/">Por que razão usar o Google Drive?</a>o teu Drive, até o tirares de lá. O Google não o consegue leruma conta Google100 MB</p>
+<p><strong>Pelo nosso servidor</strong>o servidor, até à data em que acaba. Não o consegue leruma chave de acessomenos de 4 MB</p>
+<p><strong>Um ficheiro numa imagem</strong> está mesmo lá dentro: os pontinhos da imagem são o ficheiro encriptado. Por isso envia-a como ficheiro ou documento. Um chat que faz dela uma fotografia torna-a mais pequena, e então o ficheiro perde-se.</p>
+<h2>Pelo nosso servidor, passo a passo</h2>
+<p>PassoOnde aconteceTu tensO servidor tem</p>
+<ul><li>Largas um ficheiroo teu navegadoro ficheironada</li><li>O nome é posto à frente do ficheiro, num envelopeo teu navegadoro ficheiro e o nome, num só bloconada</li><li>É feita uma chave AES-256-GCM nova, e o bloco é encriptadoo teu navegadora chave, os dados encriptadosnada</li><li>Os dados encriptados são enviados: criar, enviar, concluirdo teu navegador para o servidora chaveos dados encriptados, o tamanho, a hora, um hash do IP, um tipo de ficheiro que é igual para todos</li><li>É desenhada uma imagem com o endereço do ficheiro e a chave. Um link com os dois só é feito quando o pedeso teu navegadora imagemnada</li><li>Entregas a imagem, por onde quiseresde ti para quem recebea imagem, e a chave nas tuas chavesos dados encriptados</li><li>Quem recebe abre-o: descarregar, desencriptar, tirar do envelopeo navegador de quem recebeos dados encriptados, e quantas vezes foi descarregado</li></ul>
+<p>O servidor não conseguiu ler o ficheiro em nenhum passo, e nunca soube o nome dele. <a href="/pt/learn/security/">Segurança: o que o servidor vê</a> é a lista completa.</p>
+<h2>Quem o consegue abrir</h2>
+<p>Escolhes isso em <a href="/pt/send/">Enviar</a>, para um ficheiro e para um segredo. Um segredo vai em duas imagens a partir de <a href="https://send.sgit.ai/secret/share/?lang=pt">Partilhar um segredo</a>. Entregas uma imagem. Um segredo está lá dentro, encriptado. Para um ficheiro no Google Drive ou no nosso servidor, a imagem tem o endereço do ficheiro encriptado, e a chave. Um ficheiro numa imagem está ele próprio lá dentro. Depois de um ficheiro ser enviado ainda podes mudar isto, e nada é enviado outra vez.</p>
+<p><strong>Ou em duas partes:</strong> um link num chat, só com o endereço do ficheiro, e uma imagem com a chave noutro. Cada um deles, sozinho, não abre nada.</p>
+<p>QuemComo a chave está na imagemO que precisa de ter</p>
+<p>Quem a tivera própria chavea imagem</p>
+<p>Quem tiver as duas imagensa chave está numa segunda imagemas duas imagens, que tu envias em dois chats diferentes</p>
+<p>Uma só pessoa, com a chave delaa chave, encriptada para a chave pública dessa pessoaa imagem, e o navegador que tem a sua chave privada</p>
+<ul><li><strong>Quem a tiver</strong> é o mais simples. O serviço de chat ou de e-mail que leva a imagem muitas vezes também a consegue abrir.</li><li><strong>Duas imagens</strong> protegem mais, quando vão em dois chats diferentes. No mesmo chat, duas não protegem mais do que uma.</li><li><strong>Uma pessoa</strong> faz uma chave uma só vez, em <a href="/pt/keys/">Chaves</a>. Tem duas metades. A metade pública é uma chave que dá a toda a gente, numa imagem. A metade privada é a única coisa que abre, e fica no seu navegador. Se limpar o navegador e não tiver cópia de segurança, o que foi encriptado para essa pessoa fica encriptado.</li><li><strong>É mesmo a chave dessa pessoa?</strong> Quem conseguir mudar o link que te enviaram pode pôr lá outra chave. Por isso compara a impressão digital com essa pessoa, numa chamada. É curta: `sha256:` e 16 letras e algarismos.</li><li><strong>Quem enviou isto?</strong> Toda a gente que tem a metade pública de alguém pode encriptar uma coisa para essa pessoa. Depois de trocares chaves com alguém (&quot;Trocar chaves com alguém&quot; na <a href="/pt/">página inicial</a>), o que lhe envias também vai assinado com a tua chave, e a página dessa pessoa diz de quem é, e se ela comparou a tua chave. Quando o teu navegador não consegue assinar, diz isso, e vai sem assinatura. Sem assinatura, nada diz quem enviou.</li></ul>
+<h2>Enviar um segredo</h2>
+<p>Um segredo é curto, por isso cabe numa imagem. O teu navegador encripta-o, e desenha uma imagem com o segredo encriptado: as marcas pequenas e coloridas do desenho são o segredo, por exemplo no anel de Saturno, ou nas asas de uma borboleta. A própria imagem diz que cor quer dizer o quê, onde começar e em que sentido seguir. Envias a imagem em qualquer chat, com o endereço simples da página que a abre. Nós não recebemos nada e não guardamos nada. Quem receber a imagem consegue lê-la. O serviço de chat ou de e-mail que a leva também, a não ser que o chat seja encriptado de ponta a ponta, e quem tiver as cópias de segurança dele também. Para que não a leiam, envia duas imagens em dois chats diferentes, ou encripta para uma só pessoa com a chave dela. <strong>Nunca pomos um segredo num link.</strong> Um link fica no histórico de um navegador, e um chat pode cortá-lo. Para quem não consegue ver uma imagem, e para um agente, há o mesmo em texto encriptado para colar.</p>
+<p>Uma imagem da página Enviar tem lugar para 1500 bytes, cerca de 1500 letras simples. Para mais do que isso, envia um ficheiro. Os links com um segredo lá dentro, feitos antes de 23 de dezembro de 2026, ainda abrem, até à data em que acabam.</p>
+<p>Uma chave de acesso para enviar ficheiros também pode ir numa imagem: <a href="https://send.sgit.ai/keys/access-card/">Dar uma chave de acesso a alguém</a> (em inglês). Vai sempre encriptada, e a nossa página pergunta antes de um navegador ficar com ela.</p>
+<p>Ninguém pode retirar um segredo. Podes escolher uma data em que acaba, e depois dela a nossa página recusa abri-lo. Isso é visto só pelo relógio do aparelho que o abre, por isso é uma ajuda e não uma garantia.</p>
+<h2>Enviar antes para um cofre</h2>
+<p>Os passos 1 a 3 são os mesmos, para cada ficheiro. Em vez de um só envio, os ficheiros são juntos a um cofre: cada ficheiro passa a ser um objeto encriptado, a própria lista da pasta é encriptada entrada a entrada, um commit aponta para a árvore, e tudo é publicado com um compare-and-swap, para que dois aparelhos nunca escrevam um por cima do outro. O link leva a <strong>chave de leitura</strong>, tirada da chave do cofre num só sentido: abre todos os ficheiros e todas as versões, e não pode mudar nada. A <strong>chave do cofre</strong> fica entre <a href="/pt/keys/">as tuas chaves</a>. <a href="/pt/learn/vaults-and-keys/">Cofres e chaves</a> tem o resto.</p>
+<h2>Maneiras de entregar</h2>
+<p><a href="https://send.sgit.ai/secret/share/?lang=pt">Queres enviar uma palavra-passe?</a> Em «Mais escolhas», escolhe um modelo e durante quanto tempo a página abre a imagem.</p>
+<p>FormaLevaServe para</p>
+<p>A imagemo endereço e a chave, ou o próprio ficheiro ou segredoqualquer chat. É o que a página te dá</p>
+<p>Um link com a chave`#id/key`, uma chave ao acaso com 43 caracteresum link numa mensagem; um código QR num ecrã</p>
+<p>Um código fácil de dizer`river-cloud-3847`: o número do ficheiro e a chave tiram-se os dois deleabrir o que foi enviado antes de 23 de dezembro de 2026. A página Enviar já não faz novos</p>
+<p>Um link com uma chave encriptada`#id/s.…`: a chave, encriptada para uma só pessoa, ou com palavras secretas antes da v0.2.46quando outros podem ver o link; quem o pode abrir</p>
+<p>Um link e uma chave, separados`#id` por um lado, a chave por outroquando um só lado não deve chegar</p>
+<p><a href="/pt/learn/qr-codes/">Códigos QR e códigos fáceis de dizer</a> explica o que se ganha e o que se perde com cada um.</p>
+<h2>O que corre onde</h2>
+<p>As páginas são deste site. O código que encripta e desencripta é <a href="https://api.send.sgit.ai">api.send.sgit.ai</a> v0.1.3, fixado pelo endereço, com uma lista do hash de cada ficheiro copiada para este repositório e verificada antes de cada publicação. O servidor é o servidor SG/Send que escolheres em <a href="/pt/settings/">Definições</a>: o que já está pronto a usar em `send.sgraph.ai`, o teu próprio, ou <a href="/pt/use/#local">um em memória no teu portátil</a>.</p>
+</main></body></html>

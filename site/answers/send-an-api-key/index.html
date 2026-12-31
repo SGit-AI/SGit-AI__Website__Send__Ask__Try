@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB" class="product"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-src https://try.ask.send.sgit.ai/">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send an API key to a developer</title>
+<link rel="stylesheet" href="/assets/themes.css"><link rel="stylesheet" href="/assets/drawer.css"><link rel="stylesheet" href="/own/try.css">
+<script type="module" src="/own/try.mjs"></script>
+</head><body>
+<header class="try"><p><strong>A trial of Ask Send.</strong> Nothing here is Send: no file is sent, and nothing of ask.send.sgit.ai is here. A key that you sign in with here is kept apart, at this address alone.</p><nav aria-label="Trial"><a href="/">Try it</a><a href="/tests/">Tests</a><a href="/what/">What this is</a><button type="button" id="try-hand" hidden></button><button type="button" id="try-night" hidden>Dark</button></nav></header>
+<main>
+<p class="real">A copy of the text of <a href="https://send.sgit.ai/answers/send-an-api-key/" rel="noreferrer">this page of Send</a> · <a href="/pt/answers/send-an-api-key/">Português</a></p>
+
+<h1>How do I send an API key to a developer?</h1>
+<p><strong>Best: you do not.</strong> Let them make their own, with their own account at that service. Or put it where your team keeps such things, a secrets manager, and give them access there.</p>
+<p><strong>If you have to send one:</strong> a new key, that can do little, encrypted for that one person. Never in an e-mail, a ticket or the code.</p>
+<p>OWASP, whose advice many security teams follow, says it in one sentence: &quot;Never transmit credentials over unencrypted channels or via messaging systems such as email or SMS.&quot;</p>
+<p>&lt;p class=&quot;row-actions&quot;&gt;&lt;a class=&quot;btn&quot; id=&quot;next-step&quot; href=&quot;/use-cases/for-one-person/&quot; data-next&gt;Encrypt a key for one person&lt;/a&gt;&lt;/p&gt;</p>
+<h2>The steps</h2>
+<ul><li><strong>Make a new key for this person.</strong> Then you can switch it off later, and nothing else stops</li><li><strong>Let it do only what they need:</strong> read and not write, one project and not all, and with an end date if the service has that</li><li><strong>They send you their public key.</strong> On <a href="/use-cases/ask-for-a-secret/">Ask for a secret</a> they get it as a picture. It is no secret, so any chat will do</li><li><strong>You encrypt the API key for them,</strong> on <a href="https://send.sgit.ai/use-cases/for-one-person/">Send a secret to one person</a>. You get a picture, and send it in the same chat. Only their key opens it</li><li><strong>Switch the API key off</strong> when the work is done</li></ul>
+<p>Free, with no account. Your browser does the encrypting, and we never get the key. Is the developer an AI agent? Then <a href="https://send.sgit.ai/use-cases/between-agents/">this page</a> is made for it.</p>
+<h2>It is out already</h2>
+<p>It was in a chat, a ticket or a repository? Then it counts as stolen. GitHub writes: &quot;You should consider any leaked secret to be immediately compromised&quot;. Taking it out of the code is not enough, because the old versions still have it. <strong>Switch the key off first,</strong> then make a new one, and look in the records of the service whether somebody used it.</p>
+<h2>Sources, read on 28 December 2026</h2>
+<ul><li>OWASP: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">Secrets Management Cheat Sheet</a>, the part about the life of a secret</li><li>GitHub Docs: <a href="https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret">Remediating a leaked secret</a></li></ul>
+<p><a href="/answers/">More short answers</a></p>
+<p>&lt;script type=&quot;module&quot; src=&quot;/assets/next-step.js&quot;&gt;&lt;/script&gt;</p>
+</main></body></html>
