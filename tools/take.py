@@ -9,9 +9,10 @@ import html, json, re, shutil, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; SITE = ROOT / 'site'; AT = 'https://try.ask.send.sgit.ai'
 FLOOR = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
-PAGE, ROUTER = FLOOR + '; frame-src ' + AT + '/', FLOOR + '; connect-src https://openrouter.ai'
+PAGE, ROUTER = FLOOR + '; frame-src ' + AT + '/', FLOOR + '; connect-src https://openrouter.ai'; ADMIN = PAGE + '; connect-src ' + AT + '/made/'          # the made-up pages of Admin read made-up files here, and nothing else
 CHANGES = {
     'assets/ask/model.mjs': [("const AT = 'https://ask.send.sgit.ai'", f"const AT = '{AT}'"), ("frame.src = `${AT}/`", "frame.src = `${AT}/frame/${sessionStorage.getItem('try.byhand') ? 'byhand.html' : ''}`")],
+    'assets/ask/admin.mjs': [("'https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send/decisions/decisions.json'", f"'{AT}/made/decisions.json'"), ("'https://sovereignwebsite.github.io/Issues__Send/'", f"'{AT}/made/'"), ("'../app/admin-parts.js'", "'../app/admin-parts.mjs'")],
     'frame/ask.mjs': [("const SEND = 'https://send.sgit.ai', OWN = 'https://ask.send.sgit.ai'", f"const SEND = '{AT}', OWN = '{AT}'")],
     'frame/signin.mjs': [("key_label: 'Ask Send'", "key_label: 'Ask Send, try'")],
     'frame/index.html': [('href="/ask.css"', 'href="/frame/ask.css"'), ('src="/ask.mjs"', 'src="/frame/ask.mjs"')],
@@ -69,6 +70,7 @@ if __name__ == '__main__':
     send, ask = (Path(p).resolve() for p in sys.argv[1:3]); www = send / 'www'; panel = (www / 'ask/panel.htm').read_text(encoding='utf-8'); rid = re.search(r'/r/[0-9a-f]{10}/', panel)[0]; built = www / rid.strip('/')
     shutil.rmtree(SITE, ignore_errors=True); (SITE / 'frame').mkdir(parents=True)
     shutil.copytree(built / 'assets/ask', SITE / 'assets/ask'); shutil.copy(built / 'assets/themes.css', SITE / 'assets/themes.css'); shutil.copy(built / 'assets/feedback/drawer.css', SITE / 'assets/drawer.css')
+    (SITE / 'assets/app').mkdir(); shutil.copy(built / 'assets/app/admin-parts.js', SITE / 'assets/app/admin-parts.mjs'); shutil.copytree(ROOT / 'own/made', SITE / 'made')
     shutil.copytree(www / 'ask/text', SITE / 'ask/text'); (SITE / 'ask/panel.htm').write_text(panel.replace(rid, '/'), encoding='utf-8')
     for f in FRAME: shutil.copy(ask / 'site' / f, SITE / 'frame' / f)
     for f in ('back.html', 'back.mjs', 'robots.txt'): shutil.copy(ask / 'site' / f, SITE / f)
@@ -82,10 +84,13 @@ if __name__ == '__main__':
     # the same door, with the tools by hand behind it
     door = (SITE / 'frame/ask.mjs').read_text(encoding='utf-8'); one = "import { panel } from './panel.mjs'"; assert door.count(one) == 1; (SITE / 'frame/byhand-door.mjs').write_text(door.replace(one, "import { panel } from './byhand.mjs'"), encoding='utf-8')
     (SITE / 'frame/byhand.html').write_text((SITE / 'frame/index.html').read_text(encoding='utf-8').replace('/frame/ask.mjs', '/frame/byhand-door.mjs'), encoding='utf-8')
-    shutil.copytree(ROOT / 'own', SITE / 'own', ignore=shutil.ignore_patterns('*.html', 'byhand.mjs', 'tests')); shutil.copy(ROOT / 'own/byhand.mjs', SITE / 'frame/byhand.mjs')
+    shutil.copytree(ROOT / 'own', SITE / 'own', ignore=shutil.ignore_patterns('*.html', 'byhand.mjs', 'tests', 'made')); shutil.copy(ROOT / 'own/byhand.mjs', SITE / 'frame/byhand.mjs')
     pages = json.loads(subprocess.run(['node', '-e', f"import('{SITE}/assets/ask/tools.mjs').then(m => console.log(JSON.stringify(m.PAGES)))"], capture_output=True, text=True, check=True).stdout)
     MADE = {('' if lang == 'en' else '/pt') + p for p, x in pages.items() for lang in ('en', 'pt') if lang == 'en' or not x.get('one')}
     for p, x in pages.items():
+        if x.get('admin'):
+            to = SITE / p.strip('/') / 'index.html'; to.parent.mkdir(parents=True, exist_ok=True); links = ' · '.join(f'<a href="{a}">{html.escape(pages[a]["en"])}</a>' for a in pages if pages[a].get('admin'))
+            to.write_text(page('en', x['en'], (ROOT / 'own/admin.html').read_text(encoding='utf-8').replace('{name}', html.escape(x['en'])).replace('{pages}', links), 'try.mjs', ADMIN), encoding='utf-8'); continue
         for lang in ('en',) if x.get('one') else ('en', 'pt'):
             text = subprocess.run(['node', '-e', f"import('{SITE}/ask/text/{lang}/{p.strip('/').replace('/', '-') or 'home'}.mjs').then(m => process.stdout.write(m.default))"], capture_output=True, text=True, check=True).stdout
             url = ('/pt' if lang == 'pt' else '') + p; to = SITE / url.strip('/') / 'index.html'; to.parent.mkdir(parents=True, exist_ok=True); other = '' if x.get('one') else f' · <a href="{p if lang == "pt" else "/pt" + p}">{"English" if lang == "pt" else "Português"}</a>'

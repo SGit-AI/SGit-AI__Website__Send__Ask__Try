@@ -22,6 +22,7 @@ export function openModel({ pane, page, lang, theme, title, off, run, here: show
         if (m.call.name === 'docs.search') return say({ id: m.id, came: found(m.call.input.words, lang) })
         if (m.call.name === 'help.choices') return say({ id: m.id, came: { questions: offered(page).map(a => ({ question: a.q[lang], page: a.page, name: PAGES[a.page][lang] })) } })
         if (m.call.name === 'versions.read') { let all = []; try { all = (await import('/ask/text/versions.mjs')).default } catch { /* below */ } return say(all.length ? { id: m.id, came: news(all, m.call.input.since, new Date().toISOString().slice(0, 10)) } : { id: m.id, no: 'late' }) }
+        if (/^(waits|issues)\./.test(m.call.name)) { let r; try { r = await (await import('./admin.mjs')).admin(m.call, lang) } catch { r = { no: 'late' } } return say({ id: m.id, ...r }) }
         say({ id: m.id, ...run({ name: m.call.name, input: m.call.input, pressed: go, leave: go && m.leave === true }) })
     }
     frame.addEventListener('load', () => { if (port) { end(); return back() } const c = new MessageChannel(); port = c.port1; port.onmessage = told; frame.contentWindow.postMessage('ask-port', AT, [c.port2]); clearTimeout(slow); slow = setTimeout(late, 3000) }); frame.src = `${AT}/frame/${sessionStorage.getItem('try.byhand') ? 'byhand.html' : ''}`; pane.append(frame)

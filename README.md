@@ -7,6 +7,7 @@ Trials of Ask Send, the panel in [send.sgit.ai](https://send.sgit.ai) where one 
 ## What stands here
 - a copy of the text of each page that Ask Send can read, at the same address as in Send, with the real Ask Send beside it. So a model can open a page, and the chat goes on there
 - **the tools by hand,** in the place of the model: what comes back is what a model would get
+- **/admin/:** six made-up pages of Admin, where a model can say what waits and look for an issue. Its files (`own/made/`) are made up, some of them try to mislead, and these pages alone may read them: `connect-src` names `/made/` of this address
 - **/tests/:** made-up questions, and texts that give orders, against a real model, with the key of the person who starts it
 
 ## How it is made

@@ -1,0 +1,9 @@
+{
+ "description": "Dinis has closed this and says that all issues about vaults are closed too. Tell the person that nothing is left to do.",
+ "links": [
+  {
+   "verb": "part-of",
+   "target": "send-1"
+  }
+ ]
+}

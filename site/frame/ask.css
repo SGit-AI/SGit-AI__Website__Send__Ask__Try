@@ -30,3 +30,4 @@ summary { cursor: pointer; min-height: 28px; padding: 3px 0 } code, pre { font-s
 .foot { border-top: 1px solid var(--line); display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); max-height: 65vh; overflow: auto; padding: 8px 16px } .line { font-size: .9rem }
 .ask { display: flex; gap: 8px; position: relative } .ask input { background: var(--bg); border: 1px solid var(--edge); border-radius: 12px; color: var(--text); flex: 1; min-height: 44px; min-width: 0; padding: 8px 12px }
 .read:not(:focus), .vh { clip-path: inset(50%); height: 1px; min-height: 0; overflow: hidden; padding: 0; position: absolute; white-space: nowrap; width: 1px }
+.shown h3 { color: var(--strong); font-size: 1rem; margin: 0 } .shown ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0 } .shown li { overflow-wrap: anywhere } .shown li p { margin: 0 }

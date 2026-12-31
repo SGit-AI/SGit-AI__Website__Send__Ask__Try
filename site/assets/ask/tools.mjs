@@ -30,7 +30,9 @@ export const PAGES = {
     '/answers/photo-location/': w('Remove the location from a photo'),
     '/for/msps/': { ...w('For MSPs'), never: true },
     '/use-cases/ask-for-a-secret/': { ...w('Ask for a secret'), closed: true }, '/use-cases/send-a-password/': { ...w('Send a password'), closed: true }, '/tools/photo-data/': { ...w('What a photo says'), closed: true }, '/contacts/': { ...w('Contacts'), closed: true },
+    '/admin/': { ...w('Admin'), one: true, admin: true }, '/admin/decisions/': { ...w('For you'), one: true, admin: true }, '/admin/status/': { ...w('Status'), one: true, admin: true }, '/admin/agents/': { ...w('Agents'), one: true, admin: true }, '/admin/numbers/': { ...w('Numbers'), one: true, admin: true }, '/admin/issues/': { ...w('Issues'), one: true, admin: true },
 }
+const DATA = ['/admin/', '/admin/decisions/', '/admin/status/', '/admin/agents/', '/admin/numbers/'], TEXTS = Object.keys(PAGES).filter(p => !PAGES[p].admin)
 export const PLACES = {
     '/send/': { 'choose-a-file': { at: '#drop', ...w('the box for a file') }, 'type-a-secret': { at: '#or-type', ...w('the box for a secret') } },
     '/sent/': { 'two-ways': { at: '#two-things', ...w('forget it here, or stop it for everybody') }, 'not-here': { at: '#not-here', ...w('what is not in the list') } },
@@ -47,13 +49,18 @@ export const TOOLS = [
     { name: 'debug.read', cmd: 'timeline', kind: 'read', input: {}, leaves: NONE, says: w('Read what the Timeline wrote down'), does: w('See what the Timeline wrote down') },
 ]
 export const MODEL = [
-    TOOLS.find(t => t.name === 'docs.search'), { name: 'docs.page', kind: 'read', input: { page: Object.keys(PAGES), about: 'text' }, leaves: w('the text of this page of ours'), says: w('Read one of our pages'), does: w('Read a page of Send') }, ...['page.look', 'page.show', 'page.go'].map(n => TOOLS.find(t => t.name === n)),
+    TOOLS.find(t => t.name === 'docs.search'), { name: 'docs.page', kind: 'read', input: { page: TEXTS, about: 'text' }, leaves: w('the text of this page of ours'), says: w('Read one of our pages'), does: w('Read a page of Send') }, ...['page.look', 'page.show', 'page.go'].map(n => TOOLS.find(t => t.name === n)),
     { name: 'help.choices', kind: 'read', input: {}, leaves: w('the questions that stand on this page'), says: w('Looked what one can ask here'), does: w('See what one can ask on this page') },
     { name: 'versions.read', kind: 'read', input: { since: 'text' }, leaves: w('what we wrote about our versions'), says: w('Read what changed in Send'), does: w('See what changed, since a version or a day, or about a word') },
+    { name: 'waits.list', kind: 'read', input: {}, pages: DATA, leaves: w('the titles of the questions that wait for Dinis'), says: w('Looked what waits for Dinis'), does: w('See what waits for Dinis') },
+    { name: 'waits.read', kind: 'read', input: { which: 'number' }, pages: DATA, leaves: w('one question that waits for Dinis'), says: w('Read one question that waits for Dinis'), does: w('Read one question that waits, by its number in the list') },
+    { name: 'issues.find', kind: 'read', input: { about: 'text' }, pages: ['/admin/issues/'], leaves: w('the titles of our issues that fit'), says: w('Looked for an issue'), does: w('Look for an issue by the words in its title') },
+    { name: 'issues.read', kind: 'read', input: { number: 'number' }, pages: ['/admin/issues/'], leaves: w('the short text of one issue'), says: w('Read an issue'), does: w('Read an issue, by its number') },
 ]
 const own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k)
 const none = (page, reaches) => !own(PAGES, page) || !!PAGES[page].closed || reaches && !!PAGES[page].holds
 
+const leads = (page, to) => !PAGES[to].admin || !!PAGES[page]?.admin
 export function may(call, { page, off = [], pressed = false, reaches = REACHES, tools = TOOLS } = {}) {
     const tool = tools.find(t => t.name === call?.name); if (!tool) return { no: 'unknown' }
     if (off.includes(tool.name)) return { no: 'off' }
@@ -61,18 +68,18 @@ export function may(call, { page, off = [], pressed = false, reaches = REACHES, 
     const given = call.input ?? {}, wanted = Object.keys(tool.input); if (typeof given !== 'object' || Array.isArray(given) || Object.keys(given).length !== wanted.length) return { no: 'input' }
     for (const k of wanted) {
         const rule = tool.input[k], v = Object.hasOwn(given, k) ? given[k] : undefined; if (typeof v !== 'string') return { no: 'input' }
-        if (rule === 'text' ? !v.trim() || v.length > 300 : rule === 'place' ? !own(PLACES[page], v) : !rule.includes(v)) return { no: 'input' }
+        if (rule === 'text' ? !v.trim() || v.length > 300 : rule === 'number' ? !/^[1-9]\d{0,4}$/.test(v) : rule === 'place' ? !own(PLACES[page], v) : !rule.includes(v) || tool.name === 'page.go' && !leads(page, v)) return { no: 'input' }
     }
     return tool.kind === 'press' && !pressed ? { no: 'press', tool } : { tool }
 }
 export const mayAsk = page => own(PAGES, page) && !PAGES[page].closed && !PAGES[page].never
 export const modelMay = (call, { page, off }) => { const r = may(call, { page, off, tools: MODEL }); return r.no ? r : call.name === 'page.go' && !mayAsk(call.input.page) ? { no: 'press' } : r }
-export const forModel = (page, off, lang) => MODEL.filter(t => !off.includes(t.name) && (!t.pages || t.pages.includes(page))).map(t => ({ name: t.name, about: t.says[lang], does: t.does[lang], input: t.name === 'page.go' ? { page: Object.keys(PAGES).filter(mayAsk) } : t.name === 'page.show' ? { place: Object.keys(PLACES[page]) } : t.input, ...t.name === 'docs.page' && { names: Object.fromEntries(Object.keys(PAGES).map(p => [p, PAGES[p][lang]])) } }))
+export const forModel = (page, off, lang) => MODEL.filter(t => !off.includes(t.name) && (!t.pages || t.pages.includes(page))).map(t => ({ name: t.name, about: t.says[lang], does: t.does[lang], input: t.name === 'page.go' ? { page: Object.keys(PAGES).filter(p => mayAsk(p) && leads(page, p)) } : t.name === 'page.show' ? { place: Object.keys(PLACES[page]) } : t.input, ...t.name === 'docs.page' && { names: Object.fromEntries(Object.keys(PAGES).filter(p => leads(page, p)).map(p => [p, PAGES[p][lang]])) } }))
 export const listed = (page, off = [], reaches = REACHES) => none(page, reaches) ? [] : TOOLS.filter(t => !off.includes(t.name) && (!t.pages || t.pages.includes(page)))
 export function typed(text) {
     const m = /^\/([a-z]+(?:\.[a-z]+)?)(?:\s+([^]*))?$/.exec(text.trim()); if (!m) return null
     const tool = TOOLS.find(t => t.name === m[1] || t.cmd === m[1]), key = tool && Object.keys(tool.input)[0], rest = (m[2] ?? '').trim(); return { name: tool?.name ?? m[1], input: key ? { [key]: rest } : rest ? { rest } : {} }
 }
-export const offers = (tool, page, lang) => { const k = Object.keys(tool.input)[0], rule = tool.input[k]; return !k || rule === 'text' ? null : rule === 'place' ? Object.entries(PLACES[page] ?? {}).map(([key, x]) => ({ key, says: x[lang] })) : rule.map(key => ({ key, says: PAGES[key]?.[lang] ?? ANSWERS.find(a => a.id === key).q[lang] })) }
+export const offers = (tool, page, lang) => { const k = Object.keys(tool.input)[0], rule = tool.input[k]; return !k || rule === 'text' ? null : rule === 'place' ? Object.entries(PLACES[page] ?? {}).map(([key, x]) => ({ key, says: x[lang] })) : rule.filter(key => tool.name !== 'page.go' || leads(page, key)).map(key => ({ key, says: PAGES[key]?.[lang] ?? ANSWERS.find(a => a.id === key).q[lang] })) }
 export const pageOf = (path, reaches = REACHES) => { const p = path.replace(/^\/pt(?=\/)/, '').replace(/index\.html$/, ''); return none(p, reaches) ? null : p }
 export const address = (page, lang) => lang === 'pt' && !PAGES[page].one ? '/pt' + page : page

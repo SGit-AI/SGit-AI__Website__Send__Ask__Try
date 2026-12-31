@@ -11,8 +11,11 @@ const store = () => keeps() ? localStorage : sessionStorage
 export const keeps = () => quiet(() => localStorage.getItem(OFF) === null, false)
 
 /** What is read back is checked, as anything from outside: a chat in another form is not there. */
+const row = r => r && text(r.text) && text(r.low) ? { text: r.text.slice(0, 3000), low: r.low.slice(0, 600) } : null
+/** What Send shows of its own under an answer, or null: texts, a number, and one page of Send. Never an address, never markup. It goes to no model. */
+export const card = c => c && text(c.title) && text(c.from) && text(c.page) && /^\/[a-z/-]*$/.test(c.page) && Array.isArray(c.rows) && c.rows.length <= 40 && c.rows.every(row) ? { title: c.title.slice(0, 200), from: c.from.slice(0, 200), says: text(c.says) ? c.says.slice(0, 300) : '', page: c.page, more: Number.isInteger(c.more) && c.more > 0 ? c.more : 0, rows: c.rows.map(row) } : null
 const step = s => s && text(s.name) && s.input && typeof s.input === 'object' && text(s.got) ? { name: s.name, input: s.input, got: s.got } : null
-const turn = t => t && text(t.q) && text(t.text) && Array.isArray(t.steps) ? { q: t.q, text: t.text, steps: t.steps.map(step).filter(Boolean), end: text(t.end) ? t.end : 'done', more: text(t.more) ? t.more : '', read: Array.isArray(t.read) ? t.read.filter(text) : [], model: text(t.model) ? t.model : '', own: t.own === true, usd: number(t.usd) ? t.usd : 0, known: t.known === true, tokens: number(t.tokens?.in) && number(t.tokens?.out) ? { in: t.tokens.in, out: t.tokens.out } : null, at: number(t.at) ? t.at : 0 } : null
+const turn = t => t && text(t.q) && text(t.text) && Array.isArray(t.steps) ? { q: t.q, text: t.text, steps: t.steps.map(step).filter(Boolean), end: text(t.end) ? t.end : 'done', more: text(t.more) ? t.more : '', read: Array.isArray(t.read) ? t.read.filter(text) : [], shown: Array.isArray(t.shown) ? t.shown.map(card).filter(Boolean).slice(-4) : [], model: text(t.model) ? t.model : '', own: t.own === true, usd: number(t.usd) ? t.usd : 0, known: t.known === true, tokens: number(t.tokens?.in) && number(t.tokens?.out) ? { in: t.tokens.in, out: t.tokens.out } : null, at: number(t.at) ? t.at : 0 } : null
 const chat = c => c && text(c.id) && /^[a-z0-9]{6,24}$/.test(c.id) && number(c.at) && Array.isArray(c.turns) ? { id: c.id, at: c.at, turns: c.turns.map(turn).filter(Boolean) } : null
 const read = (where, key) => quiet(() => chat(JSON.parse(where.getItem(key))), null), keys = where => quiet(() => Object.keys(where).filter(k => k.startsWith(CHAT)), [])
 
