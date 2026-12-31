@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB" class="product"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-src https://try.ask.send.sgit.ai/">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Ask Send works</title>
+<link rel="stylesheet" href="/assets/themes.css"><link rel="stylesheet" href="/assets/drawer.css"><link rel="stylesheet" href="/own/try.css">
+<script type="module" src="/own/try.mjs"></script>
+</head><body>
+<header class="try"><p><strong>A trial of Ask Send.</strong> Nothing here is Send: no file is sent, and nothing of ask.send.sgit.ai is here. A key that you sign in with here is kept apart, at this address alone.</p><nav aria-label="Trial"><a href="/">Try it</a><a href="/tests/">Tests</a><a href="/what/">What this is</a><button type="button" id="try-hand" hidden></button><button type="button" id="try-night" hidden>Dark</button></nav></header>
+<main>
+<p class="real">A copy of the text of <a href="https://send.sgit.ai/learn/ask-send/" rel="noreferrer">this page of Send</a> · <a href="/pt/learn/ask-send/">Português</a></p>
+
+<h1>How Ask Send works</h1>
+<p>Ask Send stands beside the page, next to Messages. You ask about Send, and it answers from the pages of this site. It is a trial, and not everybody has it yet.</p>
+<h2>Three ways to get an answer</h2>
+<ul><li><strong>Ready answers and search.</strong> They run in your browser. No language model, no account, and nothing goes out</li><li><strong>A language model at OpenRouter.</strong> You sign in with your own account there and pay with your own credit. It understands questions in your own words</li><li><strong>The model of your own browser.</strong> Chrome has one, on some computers. It is free, and nothing that you ask leaves the computer. It is small, so its answers are simpler</li></ul>
+<h2>The commands</h2>
+<p>Type / in the box, and a list opens: each command, and what it does. /model opens Ask Send with a language model.</p>
+<h2>How a model finds an answer</h2>
+<ul><li>You ask a question</li><li>The model searches the pages of Send, and reads the ones that fit. You see each step, and can open it</li><li>It writes an answer from what it read, and names the page</li><li>Under the answer is a button for each page that it read</li></ul>
+<p>It can also open a page for you, or mark a place on the page, when you ask for it. It can do nothing else: it cannot send, delete, sign or change anything, and it sees no file, no key and nothing that you type on the page.</p>
+<p>A model can be wrong. The page that it names is right.</p>
+<h2>The sign-in at OpenRouter</h2>
+<p>You never give us a password or a key. This is what happens:</p>
+<ul><li>You press the button, and a window of OpenRouter opens. You sign in there</li><li>There you choose how much this key may spend, and when it ends. We suggest one dollar and one day</li><li>OpenRouter sends a code back to your browser, which works once</li><li>Your browser changes the code for a key. Only the tab that asked can do it, because it also needs a secret that never left that tab</li><li>The key waits in that tab. It goes when you close the tab or sign out</li></ul>
+<p>No server of ours is part of it. The method is called OAuth with PKCE, and <a href="https://openrouter.ai/docs/guides/overview/auth/oauth">OpenRouter explains it for developers</a>.</p>
+<h2>Who gets your question</h2>
+<p>With OpenRouter, your question goes to OpenRouter and to the company that runs the model you chose, for example Mistral or Amazon. With it go your last few questions, and the text of our own pages that were read. The line above the box says who gets it, and &quot;What goes out&quot; in the settings shows it word for word.</p>
+<p>A check in your browser stops what looks like a key or a password. It cannot know every one, so do not type any.</p>
+<h2>What it costs</h2>
+<p>OpenRouter takes the price from your credit there. When we tried it on 31 December 2026, a usual question cost less than half a cent with the smaller models, and one to two cents with the largest. Under each answer you see what it cost and how many tokens it took. A token is a piece of a word: models count what they read and write in tokens. The settings show the sum for the chat, and what is left on your key.</p>
+<h2>Your chats</h2>
+<p>Your chats are kept in this browser, and nowhere else, so that you can go back to them. Whoever uses this browser can read them. In the settings you can delete them, or switch keeping off.</p>
+<h2>The code</h2>
+<p>It is open: <a href="https://github.com/SGit-AI/SGit-AI__Website__Send__Ask">the panel with a model</a>, at its own address, ask.send.sgit.ai.</p>
+</main></body></html>

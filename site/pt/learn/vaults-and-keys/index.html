@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-PT" class="product"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-src https://try.ask.send.sgit.ai/">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cofres e chaves</title>
+<link rel="stylesheet" href="/assets/themes.css"><link rel="stylesheet" href="/assets/drawer.css"><link rel="stylesheet" href="/own/try.css">
+<script type="module" src="/own/try.mjs"></script>
+</head><body>
+<header class="try"><p><strong>A trial of Ask Send.</strong> Nothing here is Send: no file is sent, and nothing of ask.send.sgit.ai is here. A key that you sign in with here is kept apart, at this address alone.</p><nav aria-label="Trial"><a href="/">Try it</a><a href="/tests/">Tests</a><a href="/what/">What this is</a><button type="button" id="try-hand" hidden></button><button type="button" id="try-night" hidden>Dark</button></nav></header>
+<main>
+<p class="real">A copy of the text of <a href="https://send.sgit.ai/pt/learn/vaults-and-keys/" rel="noreferrer">this page of Send</a> · <a href="/learn/vaults-and-keys/">English</a></p>
+
+<h1>Cofres e chaves</h1>
+<p>*Em histórias em desenhos: <a href="https://send.sgit.ai/storyboards/a-folder-that-remembers/">Uma pasta que se lembra</a> (em inglês) e <a href="https://send.sgit.ai/storyboards/where-the-keys-live/">Onde vivem as chaves</a> (em inglês).*</p>
+<h2>O que é um cofre</h2>
+<p>Um cofre é uma pasta de ficheiros, encriptada no teu navegador, com versões como no git: cada mudança é um commit, a história fica guardada, dois aparelhos podem trabalhar nele e juntar o que fizeram, e num portátil podes fazer um `sgit clone` dele. O send.sgraph.ai já enviava ficheiros; o que não tinha, e o que travava as pessoas, era um sítio para guardar as chaves dos cofres e uma maneira de pôr ficheiros em cofres a partir da página. Este site tem as duas coisas.</p>
+<h2>Um só segredo, e as chaves que se tiram dele</h2>
+<p>ChaveO que levaParecePode ser partilhada</p>
+<p><strong>A chave do cofre</strong>ler e escrever`sgit_private_vault_&lt;passphrase&gt;:&lt;vault id&gt;`<strong>nunca</strong>: nem num link, nem numa página, nem num chat, nem num repositório</p>
+<p><strong>A chave de leitura</strong>só ler: quem a tiver consegue ler tudo o que está no cofre, e também todas as versões`sgit_public_read_&lt;64 hex&gt;:&lt;vault id&gt;`sim, com pessoas que podem ler tudo: é isto que leva um link para partilhar</p>
+<p><strong>A chave de escrita</strong>o que o servidor verifica antes de aceitar uma mudançanunca é mostrada; tira-se das palavras secretas, é enviada num cabeçalho, e guardada como hashnão</p>
+<p>A chave de leitura tira-se da chave do cofre num só sentido, por isso uma chave de leitura nunca pode voltar a dar acesso para escrever. O número do cofre, depois dos dois pontos, é o endereço, e é público. <a href="https://sgit.ai/docs/credentials.html">A página do sgit.ai sobre credenciais</a> tem os prefixos, e porque é que a palavra que está neles importa.</p>
+<h2>Onde deve viver cada tipo de chave</h2>
+<p>ChaveHoje, neste siteO melhor sítio</p>
+<p>Chaves de cofres<a href="/pt/keys/">Chaves</a>, em texto simples, por aparelho; exporta para as mudar de sítioum gestor de palavras-passe; <a href="https://secrets.sgit.ai">secrets.sgit.ai</a>, o porta-chaves que abre com uma chave-passe, quando sair; um cofre de registo onde só se pode acrescentar, como <a href="https://sgit.ai/docs/key-management.html">a página do sgit.ai sobre a gestão de chaves</a> descreve</p>
+<p>Chaves de leituraChaves, e nos links que dásqualquer sítio onde todos possam ler o cofre inteiro</p>
+<p>Chaves de enviosChaves, com o segredo para apagaro mesmo; acabam com o envio</p>
+<p>Chaves de acessoChaves, por servidorum gestor de palavras-passe</p>
+<h2>A tua própria chave, para receber</h2>
+<p>As outras chaves desta página abrem um cofre ou um ficheiro. <a href="/pt/keys/#yours">A tua própria chave</a> é diferente: outras pessoas encriptam coisas para ela, e só tu as abres. O teu navegador guarda-a à parte do porta-chaves, por isso não vai na exportação. Fora de uma persona está numa forma que nenhuma página consegue copiar para fora, e a única cópia é a de segurança, que guardas no momento em que fazes a chave. Numa persona pode ser copiada para fora, para que a persona possa mudar de sítio. <a href="/pt/learn/#who">Quem o consegue abrir</a> explica como se usa.</p>
+<p>As chaves públicas das outras pessoas são os <a href="/pt/contacts/">teus contactos</a>. Também ficam neste navegador, e não são secretas. O que importa é que cada uma seja a certa, por isso compara uma vez o texto mais comprido com a pessoa. Para experimentares o caminho todo sem nada verdadeiro, há três <a href="https://send.sgit.ai/test-agents/">agentes de teste</a> (em inglês), com chaves privadas que publicamos de propósito.</p>
+<h2>Quando uma chave se perde</h2>
+<p>Não há maneira de a repor. Num cofre cuja chave se perdeu já não se pode escrever; se ainda houver uma chave de leitura, pode continuar a ser lido e clonado, e o que lá está copiado para um cofre novo. Um envio cuja chave se perdeu está perdido. A tua própria chave só volta da cópia de segurança e com as palavras que a abrem. É este o preço de o servidor nunca ter uma chave, e é por isso que existe o porta-chaves: uma chave que está escrita nalgum lado é uma chave que não se perdeu.</p>
+<h2>Quando uma chave vai parar às mãos erradas</h2>
+<p>Se for uma chave de leitura, o que está no cofre fica tão público como o sítio onde ela foi parar; pará-la não volta atrás no tempo, porque quem já foi buscar os objetos fica com eles. Se for a chave do cofre, é preciso trocar: faz um cofre novo, copia os ficheiros, partilha a nova chave de leitura, e deixa de usar o antigo. <a href="/pt/keys/">Chaves</a> pode parar um envio, o que o apaga do servidor, se foi enviado deste aparelho.</p>
+<h2>O sgit, num portátil</h2>
+<p>`pip install sgit-ai sgit clone sgit_public_read_…:vaultid        # read-only, every file and every commit sgit clone sgit_private_vault_…:vaultid      # read and write sgit commit &quot;added the report&quot; &amp;&amp; sgit push  # then open it here again: the browser and the CLI are two clones of one vault`</p>
+<p><a href="https://sgit.ai">sgit.ai</a> é a documentação da linha de comandos e do formato dos cofres.</p>
+</main></body></html>

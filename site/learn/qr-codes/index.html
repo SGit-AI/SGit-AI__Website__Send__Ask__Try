@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB" class="product"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-src https://try.ask.send.sgit.ai/">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR codes and friendly tokens</title>
+<link rel="stylesheet" href="/assets/themes.css"><link rel="stylesheet" href="/assets/drawer.css"><link rel="stylesheet" href="/own/try.css">
+<script type="module" src="/own/try.mjs"></script>
+</head><body>
+<header class="try"><p><strong>A trial of Ask Send.</strong> Nothing here is Send: no file is sent, and nothing of ask.send.sgit.ai is here. A key that you sign in with here is kept apart, at this address alone.</p><nav aria-label="Trial"><a href="/">Try it</a><a href="/tests/">Tests</a><a href="/what/">What this is</a><button type="button" id="try-hand" hidden></button><button type="button" id="try-night" hidden>Dark</button></nav></header>
+<main>
+<p class="real">A copy of the text of <a href="https://send.sgit.ai/learn/qr-codes/" rel="noreferrer">this page of Send</a> · <a href="/pt/learn/qr-codes/">Português</a></p>
+
+<h1>QR codes and friendly tokens</h1>
+<p>*As a storyboard: <a href="https://send.sgit.ai/storyboards/say-it-aloud/">Why we stopped making spoken codes</a>.*</p>
+<h2>The QR code is the link</h2>
+<p>A file goes as a picture, or as a link and a picture. Under &quot;More choices&quot; there is still the link from before, with the key in it, and it comes with a QR code, drawn in your browser by the pinned release&#x27;s QR module from the link itself. Nothing is sent to make it; it is an SVG of the same characters you can copy. A phone&#x27;s camera opens the link, and the key in the fragment reaches the phone&#x27;s browser and no server.</p>
+<p>That makes the QR code the first way to hand a link over when the two people are in the same room, on a call with a screen, or when one of them is on a phone and the other is not. It replaces the step that broke most hand-overs before: reading out or pasting a long key. The code carries everything the link carries, so it is as secret as the link: do not put it on a slide you will publish.</p>
+<h2>The QR code on a picture {#picture}</h2>
+<p><strong>On a picture with a secret,</strong> the code is only the way to our page: it leads to `send.sgit.ai/open/` or `send.sgit.ai/secret/`, and nowhere else. The secret, or the key of a file, is in the drawing. If a code on a picture leads to another address, the picture is not from us: type nothing there.</p>
+<h2>Friendly tokens: we make no new ones {#tokens}</h2>
+<p>`river-cloud-3847` was a link that you could say on the phone: two words and four digits. We took it off the Send page on 23 December 2026, because there are too few of them, and a program can try them all.</p>
+<ul><li><strong>A token that you got still opens</strong> on <a href="/open/">the open page</a>.</li><li><strong>Did you send something with one?</strong> Whoever knows or guesses the token can open the file. To stop it, open <a href="/sent/">What you sent</a> in the browser you used to send the file. Choose &quot;Stop it for everybody&quot; if available, then confirm. &quot;Forget it here&quot; only removes the entry from this list. Anyone who saved a copy still has it.</li><li><strong>Something you can say</strong> may come back in a stronger form. <a href="https://github.com/SovereignWebsite/Issues__Send/issues/281">Issue 281</a> has the research.</li></ul>
+<h2>Scanning</h2>
+<p>This release draws codes; it does not scan them. A phone&#x27;s camera app opens a scanned link in the browser, which is the common case. Scanning with the page&#x27;s own camera is proposed and listed as such in <a href="https://send.sgit.ai/about/reality/">the reality file</a>.</p>
+<h2>Compatibility</h2>
+<p>A link made here opens on <a href="https://send.sgraph.ai">send.sgraph.ai</a>, and one made there opens on <a href="/open/">the open page</a> here: the fragment grammar, the token derivations and the word list are the same, copied from the SG/Send repository and held by tests. <a href="https://api.send.sgit.ai/docs/contracts/">The contracts</a> are written down on the API&#x27;s site.</p>
+</main></body></html>

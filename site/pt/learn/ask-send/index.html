@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-PT" class="product"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-src https://try.ask.send.sgit.ai/">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como funciona o Pergunta ao Send</title>
+<link rel="stylesheet" href="/assets/themes.css"><link rel="stylesheet" href="/assets/drawer.css"><link rel="stylesheet" href="/own/try.css">
+<script type="module" src="/own/try.mjs"></script>
+</head><body>
+<header class="try"><p><strong>A trial of Ask Send.</strong> Nothing here is Send: no file is sent, and nothing of ask.send.sgit.ai is here. A key that you sign in with here is kept apart, at this address alone.</p><nav aria-label="Trial"><a href="/">Try it</a><a href="/tests/">Tests</a><a href="/what/">What this is</a><button type="button" id="try-hand" hidden></button><button type="button" id="try-night" hidden>Dark</button></nav></header>
+<main>
+<p class="real">A copy of the text of <a href="https://send.sgit.ai/pt/learn/ask-send/" rel="noreferrer">this page of Send</a> · <a href="/learn/ask-send/">English</a></p>
+
+<h1>Como funciona o Pergunta ao Send</h1>
+<p>O Pergunta ao Send está ao lado da página, junto das Mensagens. Perguntas sobre o Send, e ele responde a partir das páginas deste site. É uma experiência, e nem toda a gente o tem ainda.</p>
+<h2>Três maneiras de ter uma resposta</h2>
+<ul><li><strong>Respostas prontas e procura.</strong> Correm no teu navegador. Sem modelo de linguagem, sem conta, e nada sai daqui</li><li><strong>Um modelo de linguagem no OpenRouter.</strong> Entras lá com a tua conta e pagas com o teu saldo. Percebe perguntas feitas com as tuas palavras</li><li><strong>O modelo do teu navegador.</strong> O Chrome tem um, em alguns computadores. É grátis, e nada do que perguntas sai do computador. É pequeno, por isso as respostas são mais simples</li></ul>
+<h2>Os comandos</h2>
+<p>Escreve / na caixa, e abre-se uma lista: cada comando, e o que faz. /model abre o Pergunta ao Send com um modelo de linguagem.</p>
+<h2>Como um modelo encontra a resposta</h2>
+<ul><li>Fazes uma pergunta</li><li>O modelo procura nas páginas do Send, e lê as que servem. Vês cada passo, e podes abri-lo</li><li>Escreve a resposta a partir do que leu, e diz o nome da página</li><li>Por baixo da resposta há um botão para cada página que leu</li></ul>
+<p>Também pode abrir uma página, ou marcar um sítio na página, quando lhe pedes. Não pode fazer mais nada: não pode enviar, apagar, assinar nem mudar nada, e não vê nenhum ficheiro, nenhuma chave nem nada do que escreves na página.</p>
+<p>Um modelo pode errar. Certa é a página que ele nomeia.</p>
+<h2>A entrada no OpenRouter</h2>
+<p>Nunca nos dás uma palavra-passe nem uma chave. É isto que acontece:</p>
+<ul><li>Carregas no botão, e abre-se uma janela do OpenRouter. Entras lá</li><li>Lá escolhes quanto esta chave pode gastar, e quando acaba. Sugerimos um dólar e um dia</li><li>O OpenRouter envia ao teu navegador um código, que só serve uma vez</li><li>O teu navegador troca o código por uma chave. Só o separador que pediu o consegue fazer, porque também é preciso um segredo que nunca saiu desse separador</li><li>A chave fica nesse separador. Desaparece quando o fechas ou sais</li></ul>
+<p>Nenhum servidor nosso participa. O método chama-se OAuth com PKCE, e <a href="https://openrouter.ai/docs/guides/overview/auth/oauth">o OpenRouter explica-o a quem programa (em inglês)</a>.</p>
+<h2>Quem recebe a tua pergunta</h2>
+<p>Com o OpenRouter, a tua pergunta vai para o OpenRouter e para a empresa que corre o modelo que escolheste, por exemplo a Mistral ou a Amazon. Com ela vão as tuas últimas perguntas, e o texto das nossas páginas que foram lidas. A linha por cima da caixa diz quem a recebe, e «O que sai daqui», nas definições, mostra tudo palavra por palavra.</p>
+<p>Uma verificação no teu navegador para o que parece uma chave ou uma palavra-passe. Não consegue conhecer todas, por isso não escrevas nenhuma.</p>
+<h2>Quanto custa</h2>
+<p>O OpenRouter tira o preço do teu saldo lá. Quando experimentámos, a 31 de dezembro de 2026, uma pergunta normal custou menos de meio cêntimo com os modelos mais pequenos, e um a dois cêntimos com o maior. Por baixo de cada resposta vês quanto custou e quantos tokens usou. Um token é um pedaço de uma palavra: os modelos contam em tokens o que leem e o que escrevem. As definições mostram a soma da conversa, e quanto resta na tua chave.</p>
+<h2>As tuas conversas</h2>
+<p>As tuas conversas ficam guardadas neste navegador, e em mais lado nenhum, para poderes voltar a elas. Quem usar este navegador pode lê-las. Nas definições podes apagá-las, ou deixar de as guardar.</p>
+<h2>O código</h2>
+<p>É aberto: <a href="https://github.com/SGit-AI/SGit-AI__Website__Send__Ask">o painel com um modelo</a>, no seu próprio endereço, ask.send.sgit.ai.</p>
+</main></body></html>

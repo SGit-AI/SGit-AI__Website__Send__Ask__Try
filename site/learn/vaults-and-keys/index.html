@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB" class="product"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-src https://try.ask.send.sgit.ai/">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaults and keys</title>
+<link rel="stylesheet" href="/assets/themes.css"><link rel="stylesheet" href="/assets/drawer.css"><link rel="stylesheet" href="/own/try.css">
+<script type="module" src="/own/try.mjs"></script>
+</head><body>
+<header class="try"><p><strong>A trial of Ask Send.</strong> Nothing here is Send: no file is sent, and nothing of ask.send.sgit.ai is here. A key that you sign in with here is kept apart, at this address alone.</p><nav aria-label="Trial"><a href="/">Try it</a><a href="/tests/">Tests</a><a href="/what/">What this is</a><button type="button" id="try-hand" hidden></button><button type="button" id="try-night" hidden>Dark</button></nav></header>
+<main>
+<p class="real">A copy of the text of <a href="https://send.sgit.ai/learn/vaults-and-keys/" rel="noreferrer">this page of Send</a> · <a href="/pt/learn/vaults-and-keys/">Português</a></p>
+
+<h1>Vaults and keys</h1>
+<p>*As storyboards: <a href="https://send.sgit.ai/storyboards/a-folder-that-remembers/">A folder that remembers</a> and <a href="https://send.sgit.ai/storyboards/where-the-keys-live/">Where the keys live</a>.*</p>
+<h2>What a vault is</h2>
+<p>A vault is a folder of files, encrypted in your browser, versioned like git: every change is a commit, the history is kept, two devices can work on it and merge, and a laptop can `sgit clone` it. send.sgraph.ai had transfers; what it did not have, and what stopped people, was a place to keep the vault keys and a way to put files into vaults from the page. This site has both.</p>
+<h2>One secret, and the keys derived from it</h2>
+<p>| Key | What it carries | Looks like | May be shared | |---|---|---|---| | <strong>The vault key</strong> | read and write | `sgit_private_vault_&lt;passphrase&gt;:&lt;vault id&gt;` | <strong>never</strong>: not in a link, a page, a chat, a repository | | <strong>The read key</strong> | read only: whoever has this can read everything in the vault, every version too | `sgit_public_read_&lt;64 hex&gt;:&lt;vault id&gt;` | yes, with people who may read all of it: this is what a share link carries | | <strong>The write key</strong> | what the server checks before accepting a push | never shown; derived from the passphrase, sent as a header, stored as a hash | no |</p>
+<p>The read key is derived from the vault key one way, so a read key can never be turned back into write access. The vault id after the colon is the address, and it is public. <a href="https://sgit.ai/docs/credentials.html">sgit.ai&#x27;s credentials page</a> has the prefixes and why the word in them matters.</p>
+<h2>Where each kind of key should live</h2>
+<p>| Key | Today, on this site | The better home | |---|---|---| | Vault keys | <a href="/keys/">Keys</a>, plaintext, per device; export to move | a password manager; <a href="https://secrets.sgit.ai">secrets.sgit.ai</a>&#x27;s passkey-unlocked keyring when it ships; a registry vault fed over an append lane, as <a href="https://sgit.ai/docs/key-management.html">sgit.ai&#x27;s key management page</a> describes | | Read keys | Keys, and in the links you hand out | anywhere that everybody there may read the whole vault | | Transfer keys | Keys, with the delete secret | the same; they expire with the transfer | | Access keys | Keys, per server | a password manager |</p>
+<h2>Your own key, to receive</h2>
+<p>The other keys on this page open one vault or one file. <a href="/keys/#yours">Your own key</a> is different: other people encrypt things for it, and only you open them. Your browser keeps it apart from the keyring, so it is not in the export. Outside a persona it is in a form that no page can copy out, and its only copy is the backup that you save at the moment you make it. In a persona it can be copied out, so that the persona can move. <a href="/learn/#who">Who can open it</a> explains how it is used.</p>
+<p>The public keys of other people are <a href="/contacts/">your contacts</a>. They stay in this browser too, and they are not secret. What matters is that each one is the right one, so compare the longer text with the person once. To try the whole way with nothing real, there are three <a href="https://send.sgit.ai/test-agents/">test agents</a>, with private keys that we publish on purpose.</p>
+<h2>When a key is lost</h2>
+<p>There is no reset. A vault whose vault key is lost cannot be written to again; if a read key survives it can still be read and cloned, and its contents copied into a new vault. A transfer whose key is lost is gone. Your own key comes back only from its backup and the words that open it. This is the price of the server never holding a key, and it is why the keyring exists: a key that is written down somewhere is a key that is not lost.</p>
+<h2>When a key leaks</h2>
+<p>A read key that leaks means the vault&#x27;s contents are as public as wherever it went; revocation is not retroactive, because anyone who fetched the objects keeps them. A vault key that leaks means rotating: make a new vault, copy the files, re-share the new read key, and stop using the old one. <a href="/keys/">Keys</a> can revoke a transfer, which deletes it on the server, if the transfer was sent from this device.</p>
+<h2>sgit, on a laptop</h2>
+<p>``` pip install sgit-ai sgit clone sgit_public_read_…:vaultid        # read-only, every file and every commit sgit clone sgit_private_vault_…:vaultid      # read and write sgit commit &quot;added the report&quot; &amp;&amp; sgit push  # then open it here again: the browser and the CLI are two clones of one vault ```</p>
+<p><a href="https://sgit.ai">sgit.ai</a> is the documentation for the CLI and the vault format.</p>
+</main></body></html>

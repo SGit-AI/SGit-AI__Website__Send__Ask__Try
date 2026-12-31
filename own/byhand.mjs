@@ -1,0 +1,11 @@
+/* byhand.mjs: the tools of Ask Send by hand, in the place of a model. It stands behind the same door and speaks through the same channel, so what comes back here is what a model would get. No model, no key, no cost. */
+const el = (tag, more = {}, ...inside) => { const e = Object.assign(document.createElement(tag), more); e.append(...inside); return e }
+export function panel({ page, tools, ask, send, alive }) {
+    const log = el('div', { className: 'log', tabIndex: 0 }), foot = el('div', { className: 'foot' }, el('button', { type: 'button', className: 'pick', textContent: 'Back to the ready answers', onclick: () => send({ back: 1 }) }))
+    const one = t => {
+        const fields = Object.entries(t.input).map(([k, rule]) => { const f = Array.isArray(rule) ? el('select', {}, ...rule.map(v => el('option', { textContent: v }))) : el('input', { type: 'text', maxLength: 400 }); f.dataset.k = k; return el('label', { className: 'row' }, `${k} `, f) }), out = el('pre', { hidden: true }), size = el('p', { className: 'low' })
+        const run = async () => { if (!alive()) return document.body.replaceChildren(); const input = Object.fromEntries(fields.map(l => { const f = l.lastChild; return [f.dataset.k, f.value] })), at = performance.now(); size.textContent = 'Asked.'; const r = await ask({ name: t.name, input }), text = JSON.stringify(r, null, 1); out.hidden = false; out.textContent = text; size.textContent = `${'no' in r ? 'Refused or no answer' : 'Came back'}: ${text.length} letters, ${Math.round(performance.now() - at)} ms` }
+        return el('section', { className: 'box way' }, el('h2', { textContent: t.name }), el('p', { className: 'low', textContent: t.does ?? t.about }), ...fields, el('button', { type: 'button', className: 'go', textContent: 'Run', onclick: run }), size, out)
+    }
+    document.body.replaceChildren(log, foot); log.append(el('div', { className: 'box' }, el('h1', { textContent: 'The tools by hand' }), el('p', { className: 'low', textContent: `What a model may ask for on ${page}. Send decides on each call, and here stands what a model would get.` })), ...tools.map(one)); addEventListener('keydown', e => { if (e.key === 'Escape') send({ close: 1 }) })
+}
