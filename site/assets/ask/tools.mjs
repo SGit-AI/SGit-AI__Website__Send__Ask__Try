@@ -48,6 +48,8 @@ export const TOOLS = [
 ]
 export const MODEL = [
     TOOLS.find(t => t.name === 'docs.search'), { name: 'docs.page', kind: 'read', input: { page: Object.keys(PAGES), about: 'text' }, leaves: w('the text of this page of ours'), says: w('Read one of our pages'), does: w('Read a page of Send') }, ...['page.look', 'page.show', 'page.go'].map(n => TOOLS.find(t => t.name === n)),
+    { name: 'help.choices', kind: 'read', input: {}, leaves: w('the questions that stand on this page'), says: w('Looked what one can ask here'), does: w('See what one can ask on this page') },
+    { name: 'versions.read', kind: 'read', input: { since: 'text' }, leaves: w('what we wrote about our versions'), says: w('Read what changed in Send'), does: w('See what changed, since a version or a day, or about a word') },
 ]
 const own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k)
 const none = (page, reaches) => !own(PAGES, page) || !!PAGES[page].closed || reaches && !!PAGES[page].holds

@@ -39,7 +39,7 @@ async function step(steps, call, { work, from, me } = {}) {
 }
 const past = () => { for (const c of log.querySelectorAll('.choices')) { for (const x of [...c.children]) if (x !== document.activeElement) x.remove(); if (!c.firstChild) c.remove() } }
 const begin = q => { past(); const me = ++run; busy = true; draw(); foot.querySelector('.read').hidden = true; say(T.working); const asked = el('h2', { className: 'asked', textContent: q, tabIndex: -1 }), steps = el('ol', { className: 'steps' }), box = el('div', { className: 'box' }, steps); log.append(asked, box); return { me, asked, steps, box } }
-const done = ({ me, asked, box }, ...more) => { if (me !== run) return; busy = false; box.append(...more); draw(); asked.scrollIntoView({ block: 'start' }); const read = foot.querySelector('.read'); read.hidden = false; read.onclick = () => asked.focus(); say(T.ready) }          // one short announcement, and the focus stays where it is (cg-2.send.conductor, #951, part 7)
+const done = ({ me, asked, box }, ...more) => { if (me !== run) return; busy = false; box.append(...more); draw(); asked.scrollIntoView({ block: 'start' }); const read = foot.querySelector('.read'); read.hidden = false; read.onclick = () => asked.focus(); say(T.ready) }
 
 function way(to, from) {
     const row = el('div', { className: 'row' }), go = async leave => {
@@ -59,7 +59,7 @@ const hits = found => found.length ? [choices(T.fits, found.map(hit))] : [el('p'
 const question = a => button('pick', a.q[lang], () => answer(a))
 async function search(q) { const b = begin(q), r = await step(b.steps, { name: 'docs.search', input: { words: q.slice(0, 300) } }, { me: b.me, work: () => { const f = find(q, lang); return { f, text: f.map(h => h.answer ? ANSWERS.find(a => a.id === h.answer).q[lang] : PAGES[h.page][lang]).join(' · ') || '0' } } })
     if (r.no) return done(b, el('p', { textContent: told(r) })); const a = ANSWERS.find(a => a.id === clear(q, lang)), rest = r.found.f.filter(h => h.answer !== a?.id); if (!a) return done(b, ...hits(r.found.f))
-    const read = await step(b.steps, { name: 'docs.read', input: { answer: a.id } }, { me: b.me, work: () => ({ text: said(a, lang).join(' ') }) }); done(b, ...read.no ? hits(r.found.f) : [...given(a), ...rest.length ? [choices(T.other, rest.map(hit))] : []])          // clear: the answer at once, and what else may fit under it (cl-1.send.design)
+    const read = await step(b.steps, { name: 'docs.read', input: { answer: a.id } }, { me: b.me, work: () => ({ text: said(a, lang).join(' ') }) }); done(b, ...read.no ? hits(r.found.f) : [...given(a), ...rest.length ? [choices(T.other, rest.map(hit))] : []])
 }
 async function tool(call, q) {
     if (call.name === 'docs.search' && !may(call, { page, off }).no) return search(call.input.words); if (call.name === 'docs.read' && !may(call, { page, off }).no) return answer(ANSWERS.find(a => a.id === call.input.answer))
@@ -103,6 +103,6 @@ function hear({ data: m }) {
     if (m.theme) document.documentElement.dataset.theme = m.theme; if (m.off) off = m.off; if (m.size) { size = m.size; if (size !== 'line') line = '' }
     if (log.isConnected) draw()
 }
-const ready = () => { if (port) return; parent.postMessage('ask-ready', '*'); setTimeout(ready, 200) }          // again until the page has heard it: it listens only after the frame has loaded
+const ready = () => { if (port) return; parent.postMessage('ask-ready', '*'); setTimeout(ready, 200) }
 addEventListener('message', e => { if (port || e.source !== parent || e.data !== 'ask-port' || !e.ports[0]) return; port = e.ports[0]; port.onmessage = hear })
 addEventListener('keydown', e => { if (e.key === 'Escape' && port) busy ? stop() : port.postMessage({ close: 1 }) }); addEventListener('load', ready)

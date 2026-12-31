@@ -9,7 +9,7 @@ const names = TOOLS.map(t => t.name), kept = (store, key) => { try { return JSON
 const local = () => localStorage, tab = () => sessionStorage
 
 const off = () => { const v = kept(local, OFF); return Array.isArray(v) ? names.filter(n => v.includes(n)) : [] }
-const unsent = () => { try { return !!globalThis.sendHalf?.() } catch { return true } }          // its words stay here: only that there is something goes to the frame
+const unsent = () => { try { return !!globalThis.sendHalf?.() } catch { return true } }
 let ringed, was
 const unring = () => { ringed?.classList.remove('ask-ring'); ringed = null }
 function wrote() {
@@ -28,7 +28,7 @@ function run(call, page, lang) {
     }
     if (tool.name === 'page.go') { if (unsent() && call.leave !== true) return { no: 'unsent' }; setTimeout(() => location.assign(address(call.input.page, lang)), 200); return { came: { page: call.input.page } } }
     if (tool.name === 'debug.read') return { came: wrote() }
-    return { came: {} }          // docs.search and docs.read run in the frame, which has the answers: here they are only allowed
+    return { came: {} }
 }
 
 export function beside({ pane, messages, close, tab: first, keep: remember }) {
@@ -40,12 +40,12 @@ export function beside({ pane, messages, close, tab: first, keep: remember }) {
     document.head.append(make('link', { rel: 'stylesheet', href: '/assets/ask/beside.css' }))
     const heights = s => { size = s; tall.hidden = on !== 1; tall.textContent = s === 'whole' ? '\u2304' : '\u2303'; tall.setAttribute('aria-label', s === 'whole' ? W.half : W.whole); for (const x of ['half', 'whole', 'line']) root.classList.toggle(`ask-${x}`, on === 1 && !pane.hidden && s === x) }, say = m => port?.postMessage(m), small = matchMedia('(max-width: 899px)'), sized = () => say({ size: small.matches ? size : 'beside' })
     const drop = () => { port?.close(); port = null }, gone = () => { drop(); removeEventListener('message', hear); frame?.remove(); frame = null }
-    let loaded = false, asks = null          // asks: Ask Send with a model, when it is open (model.mjs)
+    let loaded = false, asks = null
     const theme = () => root.dataset.theme === 'night' ? 'night' : 'day'
     const hear = e => {
         if (!frame || !loaded || port || e.source !== frame.contentWindow || e.origin !== 'null' || e.data !== 'ask-ready') return
         const c = new MessageChannel(); port = c.port1; port.onmessage = told; frame.contentWindow.postMessage('ask-port', '*', [c.port2]); const last = kept(tab, LAST); try { sessionStorage.removeItem(LAST) } catch { /* nothing kept */ }
-        say({ hello: 1, page, lang, theme: theme(), off: off(), last: ANSWERS.some(a => a.id === last) ? last : null }); frame.classList.remove('fb-waits'); sized(); if (kept(tab, MODELLED) === true && mayAsk(page)) say({ again: 1 })          // Ask Send with a model was open on the page before, in this tab: it opens again, and has its chat itself
+        say({ hello: 1, page, lang, theme: theme(), off: off(), last: ANSWERS.some(a => a.id === last) ? last : null }); frame.classList.remove('fb-waits'); sized(); if (kept(tab, MODELLED) === true && mayAsk(page)) say({ again: 1 })
     }
     const told = ({ data: m }) => {
         if (!m || typeof m !== 'object') return
@@ -55,7 +55,7 @@ export function beside({ pane, messages, close, tab: first, keep: remember }) {
         else if (names.includes(m.tool) && typeof m.on === 'boolean') { keep(local, OFF, names.filter(n => n === m.tool ? !m.on : off().includes(n))); say({ off: off() }) }
         else if (m.close) close()
         else if (m.model && !asks) { asks = openModel({ pane, page, lang, theme, title: W.ask, off, run: call => run(call, page, lang), close, here: () => { keep(tab, MODELLED, true); say({ model: 1 }); frame.hidden = true }, back: late => { asks = null; keep(tab, MODELLED, false); if (frame) frame.hidden = on !== 1; heights('half'); sized(); if (late) say({ nomodel: 1 }) } }); if (!asks) say({ nomodel: 1 }) }
-        else if (m.nomodel && asks && !frame.hidden) { asks.end(); asks = null }          // Stop, while it was still opening
+        else if (m.nomodel && asks && !frame.hidden) { asks.end(); asks = null }
     }
     const open = () => {
         if (frame) return
