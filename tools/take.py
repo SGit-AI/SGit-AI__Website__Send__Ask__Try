@@ -31,7 +31,8 @@ def inline(t):
         else: out.append(html.escape(part))
     return ''.join(out)
 def shown(text):
-    """The text copy of a page as plain HTML: headings, lists, paragraphs."""
+    """The text copy of a page as plain HTML: headings, lists, paragraphs. Where the copy lost the space between two buttons, it gets one back."""
+    text = re.sub(r'(?<=[^\s(\[*])(?=\[[^\]]*\]\()', ' ', text)
     out, items = [], []; head, line, body = text.partition('\n---\n'); text = body if line else head          # what stands before the line is about the copy, and not of the page
     def flush():
         if items: out.append('<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'); items.clear()

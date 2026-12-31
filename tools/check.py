@@ -8,6 +8,7 @@ FRAMED = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src h
 want = lambda f: FRAMED if f in ('frame/index.html', 'frame/byhand.html') else SHUT if f in ('back.html', 'ask/panel.htm') else ROUTER if f == 'tests/index.html' else FLOOR if f in ('what/index.html', '404.html') else PAGE
 for p in sorted(SITE.rglob('*')):
     f = p.relative_to(SITE).as_posix()
+    if p.name.startswith('.') and p.name != '.nojekyll': bad.append(f'{f}: a hidden file would be published')
     if p.is_symlink() or p.is_file() and p.suffix not in KINDS: bad.append(f'{f}: a kind of file that does not belong here')
     if not p.is_file() or p.name == '.nojekyll': continue
     t = p.read_text(encoding='utf-8')
